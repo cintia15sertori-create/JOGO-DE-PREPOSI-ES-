@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo das Preposições</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    .question {
+      margin: 20px;
+      font-size: 1.2em;
+    }
+    .options button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .options button:hover {
+      background-color: #2980b9;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Jogo das Preposições</h1>
+  <div id="game">
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      { text: "Eu vou ___ escola.", correct: "à", options: ["a", "à", "na"] },
+      { text: "O livro está ___ mesa.", correct: "sobre", options: ["entre", "sobre", "para"] },
+      { text: "Ele mora ___ Brasil.", correct: "no", options: ["no", "em", "do"] },
+      { text: "Chegamos ___ meio-dia.", correct: "ao", options: ["a", "ao", "às"] },
+      { text: "O gato pulou ___ sofá.", correct: "no", options: ["no", "sobre", "para"] }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function showQuestion() {
+      if (current >= questions.length) {
+        document.getElementById("game").innerHTML =
+          `<h2>Fim de jogo!</h2><p>Você acertou ${score} de ${questions.length}.</p>`;
+        return;
+      }
+
+      const q = questions[current];
+      document.getElementById("question").textContent = q.text;
+
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach(opt => {
+        const button = document.createElement("button");
+        button.textContent = opt;
+        button.onclick = () => checkAnswer(opt);
+        optionsDiv.appendChild(button);
+      });
+    }
+
+    function checkAnswer(answer) {
+      const result = document.getElementById("result");
+      if (answer === questions[current].correct) {
+        score++;
+        result.textContent = "✅ Correto!";
+        result.style.color = "green";
+      } else {
+        result.textContent = `❌ Errado! Resposta certa: ${questions[current].correct}`;
+        result.style.color = "red";
+      }
+      current++;
+      setTimeout(() => {
+        result.textContent = "";
+        showQuestion();
+      }, 1000);
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
